@@ -7,14 +7,26 @@ import type {
   Student,
 } from './types.ts';
 
-let memoryInstructorToken: string | null = null;
+const INSTRUCTOR_TOKEN_KEY = 'pf_instructor_session_token';
+
+function readInstructorToken(): string | null {
+  try {
+    return sessionStorage.getItem(INSTRUCTOR_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
 
 export function getStoredInstructorToken(): string | null {
-  return memoryInstructorToken;
+  return readInstructorToken();
 }
 
 export function clearStoredInstructorToken(): void {
-  memoryInstructorToken = null;
+  try {
+    sessionStorage.removeItem(INSTRUCTOR_TOKEN_KEY);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 function getAuthHeaders(includeJson = true): HeadersInit {
@@ -22,8 +34,9 @@ function getAuthHeaders(includeJson = true): HeadersInit {
   if (includeJson) {
     headers['Content-Type'] = 'application/json';
   }
-  if (memoryInstructorToken) {
-    headers['X-Instructor-Token'] = memoryInstructorToken;
+  const token = readInstructorToken();
+  if (token) {
+    headers['X-Instructor-Token'] = token;
   }
   return headers;
 }
@@ -32,7 +45,7 @@ async function parseResponse<T>(res: Response): Promise<T> {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401) {
-      memoryInstructorToken = null;
+      clearStoredInstructorToken();
     }
     const message =
       typeof (data as { error?: unknown }).error === 'string'
@@ -50,12 +63,16 @@ export async function instructorLogin(password: string): Promise<string> {
     body: JSON.stringify({ password }),
   });
   const data = await parseResponse<{ token: string }>(res);
-  memoryInstructorToken = data.token;
+  try {
+    sessionStorage.setItem(INSTRUCTOR_TOKEN_KEY, data.token);
+  } catch {
+    // ignore storage errors
+  }
   return data.token;
 }
 
 export async function verifyInstructorSession(): Promise<boolean> {
-  if (!memoryInstructorToken) return false;
+  if (!readInstructorToken()) return false;
   try {
     const res = await fetch('/api/instructor/verify', {
       headers: getAuthHeaders(false),
@@ -65,7 +82,7 @@ export async function verifyInstructorSession(): Promise<boolean> {
       authenticated?: boolean;
     };
     if (!data.authenticated) {
-      memoryInstructorToken = null;
+      clearStoredInstructorToken();
       return false;
     }
     return true;

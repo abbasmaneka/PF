@@ -7,6 +7,7 @@ import {
   Edit2,
   FileText,
   Plus,
+  RefreshCw,
   RotateCcw,
   Search,
   Share2,
@@ -142,6 +143,7 @@ export function InstructorConsole({
   // Shared banner messages
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [successMsg, setSuccessMsg] = useState<string>('');
+  const [refreshing, setRefreshing] = useState<boolean>(false);
   const [shareUrl, setShareUrl] = useState<string>(() => {
     const origin = window.location.origin;
     return origin.includes('ais-dev-') ? origin.replace('ais-dev-', 'ais-pre-') : origin;
@@ -175,6 +177,19 @@ export function InstructorConsole({
       setTimeout(() => setCopiedType(null), 2500);
     } catch {
       setErrorMsg('Could not copy automatically. Please copy the link manually.');
+    }
+  }
+
+  async function handleManualRefresh() {
+    setErrorMsg('');
+    setRefreshing(true);
+    try {
+      await onStateMutated();
+      setSuccessMsg('Latest student submissions synced.');
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to refresh submissions.');
+    } finally {
+      setRefreshing(false);
     }
   }
 
@@ -519,6 +534,18 @@ export function InstructorConsole({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled={refreshing}
+                onClick={() => void handleManualRefresh()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setShowManualPairForm((v) => !v)}

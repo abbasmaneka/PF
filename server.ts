@@ -179,9 +179,9 @@ async function startServer() {
         res.status(400).json({ error: 'Please enter a project title (at least 3 characters).' });
         return;
       }
-      if (projectIdea.length < 15) {
+      if (projectIdea.length < 3) {
         res.status(400).json({
-          error: 'Please describe your project idea (at least 15 characters) for instructor review.',
+          error: 'Please enter a brief project idea (at least 3 characters) for instructor review.',
         });
         return;
       }

@@ -31,9 +31,9 @@ export default function App() {
 
   const loadState = useCallback(async () => {
     try {
-      setLoadError('');
       const data = await fetchClassState();
       setClassState(data);
+      setLoadError('');
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Unable to load class data.');
     } finally {
@@ -45,6 +45,38 @@ export default function App() {
     void loadState();
     void verifyInstructorSession().then((ok) => setInstructorAuthed(ok));
   }, [loadState]);
+
+  // Keep student and instructor views synced across devices/tabs
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadState();
+      }
+    }, 5000);
+
+    const handleFocus = () => {
+      void loadState();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void loadState();
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [loadState]);
+
+  function switchRole(nextRole: WorkspaceRole) {
+    setRole(nextRole);
+    void loadState();
+  }
 
   function handleSelectStudent(studentId: string) {
     setSelectedStudentId(studentId);
@@ -138,7 +170,7 @@ export default function App() {
             ) : (
               <button
                 type="button"
-                onClick={() => setRole(role === 'student' ? 'instructor' : 'student')}
+                onClick={() => switchRole(role === 'student' ? 'instructor' : 'student')}
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {role === 'student' ? (
@@ -175,7 +207,7 @@ export default function App() {
             <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg w-fit">
               <button
                 type="button"
-                onClick={() => setRole('student')}
+                onClick={() => switchRole('student')}
                 className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   role === 'student'
                     ? 'bg-white text-slate-900 shadow-sm'
@@ -186,7 +218,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setRole('instructor')}
+                onClick={() => switchRole('instructor')}
                 className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   role === 'instructor'
                     ? 'bg-white text-slate-900 shadow-sm'
@@ -250,7 +282,7 @@ export default function App() {
             <div className="h-24 bg-white border border-slate-200 rounded-lg animate-pulse" />
             <div className="h-64 bg-white border border-slate-200 rounded-lg animate-pulse" />
           </div>
-        ) : loadError || !classState ? (
+        ) : !classState ? (
           <div className="bg-white border border-red-200 rounded-lg p-6 space-y-3">
             <p className="text-sm font-medium text-red-800">
               {loadError || 'Unable to load class data.'}
@@ -275,7 +307,12 @@ export default function App() {
             activeSection={studentTab}
           />
         ) : !instructorAuthed ? (
-          <InstructorLogin onAuthenticated={() => setInstructorAuthed(true)} />
+          <InstructorLogin
+            onAuthenticated={() => {
+              setInstructorAuthed(true);
+              void loadState();
+            }}
+          />
         ) : (
           <InstructorConsole
             state={classState}

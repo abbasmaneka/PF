@@ -306,9 +306,9 @@ export async function updatePairInDb(
         nextTitle = updates.projectTitle ?? existing.projectTitle;
         nextIdea = updates.projectIdea ?? existing.projectIdea;
         nextCategory = updates.projectCategory ?? existing.projectCategory;
-        if (nextTitle.length < 3 || nextIdea.length < 15) {
+        if (nextTitle.length < 3 || nextIdea.length < 3) {
           throw Object.assign(
-            new Error('Project title (3+ chars) and project idea (15+ chars) are required.'),
+            new Error('Project title (3+ chars) and project idea (3+ chars) are required.'),
             { statusCode: 400 },
           );
         }

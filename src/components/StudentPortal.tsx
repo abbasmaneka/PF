@@ -377,6 +377,7 @@ export function StudentPortal({
                         id="edit-project-title"
                         type="text"
                         required
+                        minLength={3}
                         maxLength={140}
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
@@ -394,6 +395,7 @@ export function StudentPortal({
                       <textarea
                         id="edit-project-idea"
                         required
+                        minLength={3}
                         rows={4}
                         maxLength={1500}
                         value={editIdea}
@@ -485,6 +487,7 @@ export function StudentPortal({
                       id="project-title"
                       type="text"
                       required
+                      minLength={3}
                       maxLength={140}
                       placeholder="e.g., Student Attendance & Grade Manager"
                       value={projectTitle}
@@ -503,6 +506,7 @@ export function StudentPortal({
                     <textarea
                       id="project-idea"
                       required
+                      minLength={3}
                       rows={5}
                       maxLength={1500}
                       placeholder="Explain what your project will do and what main features you plan to build."
@@ -511,6 +515,12 @@ export function StudentPortal({
                       className="w-full p-3 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
                     />
                   </div>
+
+                  {formError && (
+                    <p className="text-xs font-medium text-red-700" role="alert">
+                      {formError}
+                    </p>
+                  )}
 
                   <div className="pt-2 flex items-center justify-end">
                     <button
