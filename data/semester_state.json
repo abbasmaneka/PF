@@ -1,0 +1,346 @@
+{
+  "courseTitle": "PF (C) - Lab",
+  "semesterLabel": "Current Semester",
+  "students": [
+    {
+      "id": "stu-01",
+      "name": "Abdul Qadeer",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-02",
+      "name": "Abdullah Farooq Butt",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-03",
+      "name": "Abdullah Khalid",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-04",
+      "name": "Adil Nazir",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-05",
+      "name": "Aemal Nasir",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-06",
+      "name": "Alisha Fatima",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-07",
+      "name": "Aliya Imran",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-08",
+      "name": "Anas Ikram",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-09",
+      "name": "Ayesha Suhail",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-10",
+      "name": "Fazal Ur Rehman",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-11",
+      "name": "Fehmida Hussain",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-12",
+      "name": "Hafsa Saif",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-13",
+      "name": "Hashim Ali Imran",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-14",
+      "name": "Hassan Rauf",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-15",
+      "name": "Ibrar Ahmed",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-16",
+      "name": "Javeria Bibi",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-17",
+      "name": "Khalid",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-18",
+      "name": "Maham Zafar",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-19",
+      "name": "Maliha Farman",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-20",
+      "name": "Manal Khan",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-21",
+      "name": "Memona Shafaqat",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-22",
+      "name": "Mirwise Khan",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-23",
+      "name": "Mubarrah Shehzadi",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-24",
+      "name": "Muhammad Abdullah",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-25",
+      "name": "Muhammad Ahmad Ali",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-26",
+      "name": "Muhammad Bilal",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-27",
+      "name": "Muhammad Faheem Haid...",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-28",
+      "name": "Muhammad Gunj Haris",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-29",
+      "name": "Muhammad Ibrahim Khan",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-30",
+      "name": "Muhammad Moosa",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-31",
+      "name": "Muhammad Muneeb Tahir",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-32",
+      "name": "Muhammad Mustaqeem ...",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-33",
+      "name": "Muhammad Noman Wat...",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-34",
+      "name": "Muhammad Sadiq",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-35",
+      "name": "Muhammad Usman",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-36",
+      "name": "Muhammad Waqas",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-37",
+      "name": "Muzamil Ahmed",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-38",
+      "name": "Nafeh Umer",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-39",
+      "name": "Rabia Waheed",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-40",
+      "name": "Rao Muhammad Ali Suhail",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-41",
+      "name": "Sadam Hussain",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-42",
+      "name": "Shafay Abdul Rehman",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "stu-43",
+      "name": "Syed Ashar Masood",
+      "section": "PF (C) - Lab",
+      "enrolled": true,
+      "addedAt": "2026-12-05T08:48:15.957Z"
+    }
+  ],
+  "pairs": [],
+  "checkpoints": [
+    {
+      "id": "chk-1",
+      "title": "Pair Formation & Project Idea",
+      "description": "Form a group of two enrolled classmates and submit your semester project title and idea proposal for instructor approval.",
+      "dueDate": "2026-12-12",
+      "maxMarks": 10,
+      "order": 1,
+      "createdAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "chk-2",
+      "title": "Algorithm Design & Flowchart",
+      "description": "Document core data structures, modular functions, input validation rules, and execution flow.",
+      "dueDate": "2026-12-20",
+      "maxMarks": 15,
+      "order": 2,
+      "createdAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "chk-3",
+      "title": "Core Implementation & Testing",
+      "description": "Build working program modules with persistent file handling and verify edge cases.",
+      "dueDate": "2027-01-05",
+      "maxMarks": 35,
+      "order": 3,
+      "createdAt": "2026-12-05T08:48:15.957Z"
+    },
+    {
+      "id": "chk-4",
+      "title": "Final Evaluation & Viva",
+      "description": "Live project demonstration, code walkthrough, and final grading by the lab instructor.",
+      "dueDate": "2027-01-18",
+      "maxMarks": 40,
+      "order": 4,
+      "createdAt": "2026-12-05T08:48:15.957Z"
+    }
+  ]
+}
